@@ -505,7 +505,7 @@
 
     const photoGrid = document.getElementById("photoGrid");
 
-    memories.forEach(function(memory, index) {
+   memories.slice(0, 9).forEach(function(memory, index) {
 
       const card = document.createElement("button");
 
@@ -513,15 +513,17 @@
 
       card.innerHTML = `
 
-        <img
-          src="./images/${memory.photo}"
-          alt="Our memory ${index + 1}"
-          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')"
-        >
+        
+<img
+  src="./images/${memory.photo}"
+  alt="Our memory ${index + 1}"
+  onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"
+>
 
-        <div class="photo-placeholder hidden">
-          📷 Photo ${index + 1} not found
-        </div>
+<div class="photo-placeholder" style="display: none;">
+  📷 Photo ${index + 1} not found
+</div>
+
 
         <p class="text-pink-600 font-bold mt-3 mb-1">
           Memory ${String(index + 1).padStart(2, "0")}
