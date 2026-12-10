@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>For My Sanu ❤️</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: #fff1f5;
+      color: #713b50;
+    }
+
+    .soft-bg {
+      background:
+        radial-gradient(circle at top left, #ffe0eb, transparent 40%),
+        radial-gradient(circle at bottom right, #fbcfe8, transparent 40%),
+        linear-gradient(135deg, #fff1f5, #fce7f3, #fff7f8);
+    }
+
+    .screen {
+      position: relative;
+      z-index: 1;
+      animation: screenIn 0.7s ease;
+    }
+
+    .screen.hidden {
+      display: none;
+    }
+
+    @keyframes screenIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .script-font {
+      font-family: "Segoe Script", "Brush Script MT", cursive;
+    }
+
+    .main-card {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid white;
+      border-radius: 30px;
+      box-shadow: 0 15px 45px rgba(190, 80, 125, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .cute-button {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      color: white;
+      border-radius: 50px;
+      padding: 15px 30px;
+      font-weight: bold;
+      box-shadow: 0 8px 20px rgba(219, 39, 119, 0.2);
+      transition: 0.3s ease;
+    }
+
+    .cute-button:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 12px 25px rgba(219, 39, 119, 0.3);
+    }
+
+    .reason-card {
+      background: white;
+      padding: 10px;
+      border-radius: 15px;
+      border: 1px solid #fce7f3;
+      box-shadow: 0 8px 20px rgba(190, 80, 125, 0.1);
+      transition: 0.3s ease;
+      transform: rotate(-1deg);
+      cursor: pointer;
+    }
+
+    .reason-card:nth-child(even) {
+      transform: rotate(1deg);
+    }
+
+    .reason-card:hover {
+      transform: translateY(-9px) rotate(0deg) scale(1.03);
+      box-shadow: 0 15px 30px rgba(190, 80, 125, 0.2);
+    }
+
+    .reason-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 9px;
+      background: #fce7f3;
+    }
+
+    .photo-placeholder {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fce7f3;
+      color: #be185d;
+      border-radius: 9px;
+      font-size: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .selected-photo img {
+      width: 100%;
+      max-height: 430px;
+      object-fit: contain;
+      border-radius: 18px;
+      background: #fff1f5;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatUp 9s linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 0.6;
+      }
+
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .letter {
+      background: #fffdfd;
+      border: 1px solid #fbcfe8;
+      box-shadow: 0 15px 40px rgba(190, 80, 125, 0.12);
+      position: relative;
+    }
+
+    .letter::before {
+      content: "♥";
+      position: absolute;
+      top: -20px;
+      right: 25px;
+      font-size: 35px;
+      color: #f472b6;
+      transform: rotate(15deg);
+    }
+
+    .decor-heart {
+      animation: heartbeat 1.8s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.15);
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- FLOATING HEARTS -->
+  <div id="hearts"></div>
+
+
+  <!-- SCREEN 1: WELCOME -->
+  <section id="welcome"
+    class="screen min-h-screen soft-bg flex flex-col justify-center items-center text-center px-5 py-12">
+
+    <div class="main-card max-w-xl w-full p-8 md:p-12">
+
+      <div class="text-7xl mb-6 decor-heart">💌</div>
+
+      <p class="text-pink-500 uppercase tracking-widest text-xs md:text-sm mb-4">
+        A little surprise made with love
+      </p>
+
+      <h1 class="script-font text-5xl md:text-7xl text-pink-600 mb-5">
+        Hey Sanu!
+      </h1>
+
+      <p class="text-xl text-rose-800 mb-3">
+        I made something special for you.
+      </p>
+
+      <p class="text-pink-400 text-lg mb-9">
+        Are you still angry with me? 🥺
+      </p>
+
+      <button onclick="nextPage('apology')" class="cute-button">
+        Open Your Letter 💗
+      </button>
+
+      <p class="text-pink-400 text-sm mt-10">
+        Made with all my love, just for you.
+      </p>
+
+      <div class="text-2xl mt-4">🌷 💗 🧸</div>
+
+    </div>
+  </section>
+
+
+  <!-- SCREEN 2: APOLOGY LETTER -->
+  <section id="apology"
+    class="screen hidden min-h-screen soft-bg flex flex-col justify-center items-center px-5 py-14">
+
+    <div class="max-w-2xl w-full text-center">
+
+      <div class="text-6xl mb-5">🧸</div>
+
+      <p class="text-pink-500 uppercase tracking-widest text-xs mb-3">
+        A little message from my heart
+      </p>
+
+      <h1 class="script-font text-4xl md:text-6xl text-pink-600 mb-8">
+        My Dearest Sanu
+      </h1>
+
+      <div class="letter rounded-3xl p-7 md:p-10 text-left">
+
+        <h2 class="script-font text-3xl text-pink-600 mb-6">
+          Dear Sanu, ❤️
+        </h2>
+
+        <p class="text-gray-600 text-base md:text-lg leading-8">
+
+          I know things aren't okay right now, and I know I might have hurt you.
+          I wish I could go back and make things right.
+
+          <br><br>
+
+          I'm not perfect, and sometimes I make mistakes without realizing
+          how much they hurt you.
+
+          <br><br>
+
+          You are not just someone I love. You're the person whose little
+          smile can make my entire day better.
+
+          <br><br>
+
+          I don't want to win an argument or prove myself right.
+          I just want you to know that your feelings matter to me.
+
+          <br><br>
+
+          I'm not asking you to forget everything instantly.
+          I just hope you can give me a chance to make things better,
+          through my actions, not just my words.
+
+          <br><br>
+
+          I love you, Sanu. More than these little words can explain.
+
+        </p>
+
+        <p class="script-font text-right text-pink-600 text-2xl mt-8">
+          Yours, always ❤️
+        </p>
+
+      </div>
+
+      <button onclick="nextPage('reasons')" class="cute-button mt-10">
+        Our Little Memories 📸
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- SCREEN 3: PHOTO MEMORIES -->
+  <section id="reasons"
+    class="screen hidden min-h-screen py-14 px-5 soft-bg text-center">
+
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-6xl mb-4">📸</div>
+
+      <p class="text-pink-500 uppercase tracking-widest text-xs mb-3">
+        Our little scrapbook
+      </p>
+
+      <h1 class="script-font text-4xl md:text-6xl text-pink-600 mb-4">
+        10 Reasons I Love You
+      </h1>
+
+      <p class="text-rose-800 mb-10">
+        Every picture has a story, and every story has you. 💗
+        <br>
+        Click on each memory, Sanu!
+      </p>
+
+      <!-- PHOTO CARDS WILL APPEAR HERE -->
+      <div id="photoGrid"
+        class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+      </div>
+
+
+      <!-- SELECTED PHOTO AND REASON -->
+      <div id="reasonMessage"
+        class="hidden main-card max-w-2xl mx-auto p-5 md:p-9 mt-14">
+
+        <p class="text-pink-400 uppercase tracking-widest text-xs mb-5">
+          A memory close to my heart
+        </p>
+
+        <div id="selectedPhoto" class="selected-photo"></div>
+
+        <h2 id="reasonTitle"
+          class="script-font text-3xl md:text-4xl text-pink-600 mt-7">
+        </h2>
+
+        <p id="reasonText"
+          class="text-gray-600 text-lg leading-8 mt-4">
+        </p>
+
+        <div class="text-3xl mt-6">❤️</div>
+
+      </div>
+
+      <p class="text-pink-600 text-lg mt-12">
+        And these are just 10 reasons...
+        I have a million more. 💗
+      </p>
+
+      <button onclick="nextPage('final')" class="cute-button mt-8">
+        One Last Thing 🥺
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- SCREEN 4: FINAL QUESTION -->
+  <section id="final"
+    class="screen hidden min-h-screen soft-bg flex flex-col justify-center items-center text-center px-5 py-12">
+
+    <div class="main-card max-w-xl w-full p-8 md:p-12">
+
+      <div class="text-7xl mb-6 decor-heart">🧸❤️</div>
+
+      <p class="text-pink-500 uppercase tracking-widest text-xs mb-4">
+        One last question
+      </p>
+
+      <h1 class="script-font text-5xl md:text-6xl text-pink-600 mb-6">
+        My Sanu!
+      </h1>
+
+      <p class="text-lg text-rose-800 mb-4">
+        You are my favourite part of every day.
+      </p>
+
+      <p class="text-gray-500 leading-7">
+        I don't need everything to be perfect.
+        I just want us to keep trying together.
+      </p>
+
+      <h2 class="text-3xl md:text-4xl font-bold text-pink-500 my-9">
+        Will you forgive me? 🥺
+      </h2>
+
+      <div class="flex flex-wrap justify-center gap-4">
+
+        <button onclick="forgiveMe()" class="cute-button">
+          Yes, I forgive you ❤️
+        </button>
+
+        <button onclick="notYet()"
+          class="bg-white text-pink-600 border border-pink-300 px-8 py-4 rounded-full hover:bg-pink-100 transition">
+          Not yet 🥺
+        </button>
+
+      </div>
+
+      <p id="finalMessage"
+        class="text-pink-600 text-lg font-bold mt-8">
+      </p>
+
+      <div class="text-2xl mt-7">🌷 💗 🌷</div>
+
+    </div>
+  </section>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+    // ==================================
+    // 1. CHANGE SCREEN
+    // ==================================
+
+    function nextPage(pageId) {
+
+      const screens = document.querySelectorAll(".screen");
+
+      screens.forEach(function(screen) {
+        screen.classList.add("hidden");
+      });
+
+      document.getElementById(pageId).classList.remove("hidden");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+
+    // ==================================
+    // 2. OUR 10 MEMORIES AND REASONS
+    // ==================================
+
+    const memories = [
+
+      {
+        photo: "photo1.jpeg",
+        reason: "Because your smile makes even my worst days better. ❤️"
+      },
+
+      {
+        photo: "photo2.jpeg",
+        reason: "Because you make ordinary moments feel special. 💕"
+      },
+
+      {
+        photo: "photo3.jpeg",
+        reason: "Because being with you feels like home. 🏡"
+      },
+
+      {
+        photo: "photo4.jpeg",
+        reason: "Because I love the way you care about me. 🥹"
+      },
+
+      {
+        photo: "photo5.jpeg",
+        reason: "Because you are my favourite person in this world. 💗"
+      },
+
+      {
+        photo: "photo6.jpeg",
+        reason: "Because even your little habits make me smile. 🧸"
+      },
+
+      {
+        photo: "photo7.jpeg",
+        reason: "Because every memory with you is special to me. ✨"
+      },
+
+      {
+        photo: "photo8.jpeg",
+        reason: "Because I can always be myself around you. ❤️"
+      },
+
+      {
+        photo: "photo9.jpeg",
+        reason: "Because I want to make a million more memories with you. 🌷"
+      },
+
+      {
+        photo: "photo10.jpeg",
+        reason: "Because I don't want to imagine my future without you. 💞"
+      }
+
+    ];
+
+
+    // ==================================
+    // 3. CREATE THE 10 PHOTO CARDS
+    // ==================================
+
+    const photoGrid = document.getElementById("photoGrid");
+
+    memories.forEach(function(memory, index) {
+
+      const card = document.createElement("button");
+
+      card.className = "reason-card text-center";
+
+      card.innerHTML = `
+
+        <img
+          src="./images/${memory.photo}"
+          alt="Our memory ${index + 1}"
+          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')"
+        >
+
+        <div class="photo-placeholder hidden">
+          📷 Photo ${index + 1} not found
+        </div>
+
+        <p class="text-pink-600 font-bold mt-3 mb-1">
+          Memory ${String(index + 1).padStart(2, "0")}
+        </p>
+
+        <p class="text-pink-300 text-sm">
+          Click to open ❤️
+        </p>
+
+      `;
+
+      card.addEventListener("click", function() {
+        showReason(index);
+      });
+
+      photoGrid.appendChild(card);
+
+    });
+
+
+    // ==================================
+    // 4. SHOW SELECTED PHOTO AND REASON
+    // ==================================
+
+    function showReason(index) {
+
+      const memory = memories[index];
+
+      const message = document.getElementById("reasonMessage");
+
+      const photo = document.getElementById("selectedPhoto");
+
+      const title = document.getElementById("reasonTitle");
+
+      const text = document.getElementById("reasonText");
+
+      photo.innerHTML = `
+
+        <img
+          src="./images/${memory.photo}"
+          alt="Our special memory"
+          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')"
+        >
+
+        <div class="photo-placeholder hidden">
+          🥺 I couldn't find this photo.
+          Please check the images folder.
+        </div>
+
+      `;
+
+      title.textContent = "Reason " + (index + 1) + " ❤️";
+
+      text.textContent = memory.reason;
+
+      message.classList.remove("hidden");
+
+      message.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+    }
+
+
+    // ==================================
+    // 5. YES BUTTON
+    // ==================================
+
+    function forgiveMe() {
+
+      document.getElementById("finalMessage").textContent =
+        "YAYYY! I LOVE YOU SO MUCH, SANU! ❤️🥹";
+
+    }
+
+
+    // ==================================
+    // 6. NOT YET BUTTON
+    // ==================================
+
+    function notYet() {
+
+      document.getElementById("finalMessage").textContent =
+        "It's okay, Sanu. Take your time. I'll be here. ❤️";
+
+    }
+
+
+    // ==================================
+    // 7. FLOATING HEARTS
+    // ==================================
+
+    const heartContainer = document.getElementById("hearts");
+
+    const heartSymbols = ["❤️", "💕", "💗", "💖", "💞"];
+
+    for (let i = 0; i < 15; i++) {
+
+      const heart = document.createElement("div");
+
+      heart.classList.add("heart");
+
+      heart.textContent =
+        heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+
+      heart.style.left = Math.random() * 100 + "%";
+
+      heart.style.animationDelay = Math.random() * 7 + "s";
+
+      heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+      heartContainer.appendChild(heart);
+
+    }
+
+  </script>
+
+</body>
+</html>
+```
